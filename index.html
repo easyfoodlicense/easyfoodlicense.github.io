@@ -61,6 +61,9 @@ section{padding-block:32px}
 .nopay{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:var(--r);padding:12px 16px;margin-bottom:18px;color:var(--ink)}
 .nopay b{color:var(--ok);font-size:1.15rem;font-weight:600}
 .nopay span{font-size:1rem}
+.bi-hi{display:block;font-weight:inherit;opacity:.9}
+.btn .bi-hi,.lang .bi-hi{display:inline}
+.msg,.doc .name,.modal-msg,.busy-main,.busy-alt,.busy-note,details summary,details p,.tl span,.price small,.steps span,.nopay span,.form label,.sh p,#trOut h3{white-space:pre-line}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .modal-box{background:var(--surface);color:var(--ink);border-radius:12px;max-width:460px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);display:grid;gap:12px}
 .modal-tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:2.2rem;line-height:64px;margin:0 auto}
@@ -73,7 +76,7 @@ section{padding-block:32px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spinner{animation-duration:2.4s}}
 .busy-main{font-size:1.35rem;font-weight:600;line-height:1.4}
-.busy-alt{font-size:1.1rem;line-height:1.4;color:var(--muted)}
+.busy-alt{font-size:1.3rem;font-weight:600;line-height:1.45;color:var(--ink)}
 .busy-note{font-size:.95rem;color:var(--muted)}
 .intro p{margin-top:10px;max-width:40em;color:var(--muted);font-size:1.05rem}
 .intro .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -89,7 +92,7 @@ section{padding-block:32px}
 .sh p{color:var(--muted);margin-top:4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
-@media (max-width:720px){.doc{grid-template-columns:1fr}.doc .btns{justify-content:flex-start}}
+@media (max-width:720px){.docs .doc{grid-template-columns:1fr}.docs .doc .btns{justify-content:flex-start}}
 .form{display:grid;gap:14px}
 label{display:block;font-weight:500;font-size:.95rem;margin-bottom:5px}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font:1rem var(--font)}
@@ -175,9 +178,10 @@ footer p{max-width:62em;margin-top:6px}
   <div class="wrap bar">
     <a class="brand" href="#top"><b>Easy Food License</b><small data-i="sub">FSSAI food licence help</small></a>
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="gu" aria-pressed="false">ગુ</button>
+      <button type="button" data-lang="bi" aria-pressed="true">EN + हि</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
       <button type="button" data-lang="hi" aria-pressed="false">हि</button>
+      <button type="button" data-lang="gu" aria-pressed="false">ગુ</button>
     </div>
   </div>
 </header>
@@ -212,16 +216,34 @@ footer p{max-width:62em;margin-top:6px}
             </div>
             <div class="grid2">
               <div><label for="fShop"><span data-i="fShop">Shop / business name</span> <span class="req">*</span></label><input id="fShop" maxlength="80"></div>
-              <div><label for="fCity" data-i="fCity">City / village</label><input id="fCity" maxlength="60"></div>
+              <div><label for="fEmail" data-i="fEmail">Email (optional)</label><input id="fEmail" type="email" maxlength="80" autocomplete="email"></div>
             </div>
+            <div><label for="fAadhaar"><span data-i="fAadhaar">Owner's Aadhaar number</span> <span class="req">*</span></label><input id="fAadhaar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="XXXX XXXX XXXX"><p class="muted" data-i="fAadhaarH" style="font-size:.85rem;margin-top:4px">Needed for the FSSAI form. Used only for your application.</p></div>
             <div class="grid2">
               <div><label for="fType" data-i="fType">Type of food business</label><select id="fType"></select></div>
               <div><label for="fLic" data-i="fLic">Licence needed</label><select id="fLic"></select></div>
             </div>
           </fieldset>
           <hr>
+          <fieldset class="form">
+            <legend data-i="lgAddr">2. Shop address (as on light bill / rent agreement)</legend>
+            <div><label for="fAddr"><span data-i="fAddr">Shop address (shop no., building, street, area)</span> <span class="req">*</span></label><textarea id="fAddr" maxlength="250" style="min-height:60px"></textarea></div>
+            <div class="grid2">
+              <div><label for="fState"><span data-i="fState">State</span> <span class="req">*</span></label><input id="fState" value="Gujarat" maxlength="40"></div>
+              <div><label for="fDist"><span data-i="fDist">District</span> <span class="req">*</span></label><input id="fDist" list="dlDist" maxlength="40"><datalist id="dlDist"><option value="Ahmedabad"><option value="Amreli"><option value="Anand"><option value="Arvalli"><option value="Banaskantha"><option value="Bharuch"><option value="Bhavnagar"><option value="Botad"><option value="Chhota Udaipur"><option value="Dahod"><option value="Dang"><option value="Devbhumi Dwarka"><option value="Gandhinagar"><option value="Gir Somnath"><option value="Jamnagar"><option value="Junagadh"><option value="Kheda"><option value="Kutch"><option value="Mahesana"><option value="Mahisagar"><option value="Morbi"><option value="Narmada"><option value="Navsari"><option value="Panchmahal"><option value="Patan"><option value="Porbandar"><option value="Rajkot"><option value="Sabarkantha"><option value="Surat"><option value="Surendranagar"><option value="Tapi"><option value="Vadodara"><option value="Valsad"></datalist></div>
+            </div>
+            <div class="grid2">
+              <div><label for="fTaluka"><span data-i="fTaluka">Taluka / Sub-division</span> <span class="req">*</span></label><input id="fTaluka" maxlength="40"></div>
+              <div><label for="fCity"><span data-i="fCity">Village / City / Area</span> <span class="req">*</span></label><input id="fCity" maxlength="60"></div>
+            </div>
+            <div class="grid2">
+              <div><label for="fPin"><span data-i="fPin">PIN code</span> <span class="req">*</span></label><input id="fPin" inputmode="numeric" maxlength="6"></div>
+              <div><label for="fLand" data-i="fLand">Nearest landmark (optional)</label><input id="fLand" maxlength="60"></div>
+            </div>
+          </fieldset>
+          <hr>
           <fieldset>
-            <legend data-i="lgDocs">2. Upload documents</legend>
+            <legend data-i="lgDocs">3. Upload documents</legend>
             <p class="muted" data-i="docHelp">Use "Take photo" to click a photo with your phone camera, or "Upload" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.</p>
             <ul class="docs" id="docList"></ul>
           </fieldset>
@@ -379,8 +401,8 @@ const T = {
 en:{sub:"FSSAI food licence help",h1:"Get your FSSAI food licence from home",
 lead:"Upload your documents here. We apply on the government FoSCoS portal and follow up. When your licence is ready, you pay us and we send it to you on WhatsApp.",
 mTitle:"Application submitted",mRefL:"Your reference number",mMsg:"Please note it down. We will WhatsApp you on {mob} when your licence is ready.",mOk:"OK",busy1:"Please wait, your application is being processed…",busy2:"Do not close or refresh this page.",busy3:"Uploading documents can take up to a minute on slow internet.",np1:"No advance payment",np2:"Pay only after your FSSAI licence is issued.",ctaApply:"Apply now",ctaTrack:"Track application",s1:"Upload documents",s1d:"Fill the form and upload clear photos or PDFs.",s2:"We apply",s2d:"We check your documents and apply on FoSCoS.",s3:"Pay and receive",s3d:"Pay only when the licence is ready. We WhatsApp it to you.",
-aTitle:"Apply for food licence",aSub:"Fields marked * are required.",lgDetails:"1. Your details",fName:"Owner name",fMobile:"Mobile number (WhatsApp)",fShop:"Shop / business name",fCity:"City / village",fType:"Type of food business",fLic:"Licence needed",
-lgDocs:"2. Upload documents",docHelp:"Use \"Take photo\" to click a photo with your phone camera, or \"Upload\" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.",required:"Required",optional:"Optional",upload:"Upload",change:"Add more",camera:"Take photo",
+aTitle:"Apply for food licence",aSub:"Fields marked * are required.",lgDetails:"1. Your details",fName:"Owner name",fMobile:"Mobile number (WhatsApp)",fShop:"Shop / business name",fCity:"Village / City / Area",fEmail:"Email (optional)",fAadhaar:"Owner's Aadhaar number",fAadhaarH:"Needed for the FSSAI form. Used only for your application.",lgAddr:"2. Shop address (as on light bill / rent agreement)",fAddr:"Shop address (shop no., building, street, area)",fState:"State",fDist:"District",fTaluka:"Taluka / Sub-division",fPin:"PIN code",fLand:"Nearest landmark (optional)",eAadhaar:"Please enter the 12-digit Aadhaar number.",eAddr:"Please fill the full shop address, district, taluka, village/city and PIN code.",ePin:"Please enter a valid 6-digit PIN code.",fType:"Type of food business",fLic:"Licence needed",
+lgDocs:"3. Upload documents",docHelp:"Use \"Take photo\" to click a photo with your phone camera, or \"Upload\" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.",required:"Required",optional:"Optional",upload:"Upload",change:"Add more",camera:"Take photo",
 fMsg:"Message (optional)",agree:"I confirm these documents are mine and allow Easy Food License to use them only for my FSSAI application.",submit:"Submit application",sending:"Uploading… please keep this page open",
 eName:"Please write the owner name.",eMob:"Please enter a valid 10-digit mobile number.",eShop:"Please write the shop or business name.",eDocs:"Please upload: {list}",eAgree:"Please tick the confirmation box.",eBig:"{name} is larger than 5 MB.",eType:"{name}: only JPG, PNG or PDF files are allowed.",eNet:"Could not send. Please check your internet and try again. ({msg})",
 okSent:"Application submitted. Your reference number is <span class=\"mono\">{ref}</span>. Please note it down. We will WhatsApp you on {mob} when your licence is ready.",
@@ -410,8 +432,8 @@ sent:"Thank you for the payment, {name}. Here is your FSSAI food licence for {sh
 gu:{sub:"FSSAI ફૂડ લાઇસન્સ મદદ",h1:"ઘરે બેઠા FSSAI ફૂડ લાઇસન્સ મેળવો",
 lead:"અહીં તમારા દસ્તાવેજ અપલોડ કરો. અમે સરકારી FoSCoS પોર્ટલ પર અરજી કરીને ફોલો-અપ કરીએ છીએ. લાઇસન્સ તૈયાર થાય એટલે તમે ચુકવણી કરો અને અમે WhatsApp પર લાઇસન્સ મોકલીએ.",
 mTitle:"અરજી મળી ગઈ",mRefL:"તમારો રેફરન્સ નંબર",mMsg:"કૃપા કરીને નોંધી રાખો. લાઇસન્સ તૈયાર થશે ત્યારે {mob} પર WhatsApp કરીશું.",mOk:"બરાબર",busy1:"કૃપા કરીને રાહ જુઓ, તમારી અરજી પ્રોસેસ થઈ રહી છે…",busy2:"આ પેજ બંધ કે રિફ્રેશ ન કરો.",busy3:"ધીમા ઇન્ટરનેટ પર દસ્તાવેજ અપલોડ થતાં એક મિનિટ લાગી શકે છે.",np1:"કોઈ એડવાન્સ ચુકવણી નહીં",np2:"તમારું FSSAI લાઇસન્સ મળી જાય પછી જ ચુકવણી કરો.",ctaApply:"અરજી કરો",ctaTrack:"અરજીની સ્થિતિ",s1:"દસ્તાવેજ અપલોડ કરો",s1d:"ફોર્મ ભરો અને ચોખ્ખા ફોટા કે PDF અપલોડ કરો.",s2:"અમે અરજી કરીએ",s2d:"દસ્તાવેજ તપાસીને FoSCoS પર અરજી કરીએ છીએ.",s3:"ચુકવણી અને લાઇસન્સ",s3d:"લાઇસન્સ તૈયાર થાય પછી જ ચુકવણી. WhatsApp પર મોકલીએ.",
-aTitle:"ફૂડ લાઇસન્સ માટે અરજી",aSub:"* વાળી વિગત ફરજિયાત છે.",lgDetails:"1. તમારી વિગત",fName:"માલિકનું નામ",fMobile:"મોબાઇલ નંબર (WhatsApp)",fShop:"દુકાન / ધંધાનું નામ",fCity:"શહેર / ગામ",fType:"ફૂડ ધંધાનો પ્રકાર",fLic:"કયું લાઇસન્સ",
-lgDocs:"2. દસ્તાવેજ અપલોડ કરો",docHelp:"\"ફોટો પાડો\" દબાવીને ફોનના કેમેરાથી ફોટો લો, અથવા \"અપલોડ\" દબાવીને ફોટો કે PDF પસંદ કરો (5 MB સુધી). ફોટાની સાઇઝ આપોઆપ નાની થશે.",required:"ફરજિયાત",optional:"વૈકલ્પિક",upload:"અપલોડ",change:"વધુ ઉમેરો",camera:"ફોટો પાડો",
+aTitle:"ફૂડ લાઇસન્સ માટે અરજી",aSub:"* વાળી વિગત ફરજિયાત છે.",lgDetails:"1. તમારી વિગત",fName:"માલિકનું નામ",fMobile:"મોબાઇલ નંબર (WhatsApp)",fShop:"દુકાન / ધંધાનું નામ",fCity:"ગામ / શહેર / વિસ્તાર",fEmail:"ઈમેલ (વૈકલ્પિક)",fAadhaar:"માલિકનો આધાર નંબર",fAadhaarH:"FSSAI ફોર્મ માટે જરૂરી. ફક્ત તમારી અરજી માટે વપરાશે.",lgAddr:"2. દુકાનનું સરનામું (લાઇટ બિલ / ભાડા કરાર મુજબ)",fAddr:"દુકાનનું સરનામું (દુકાન નં., બિલ્ડિંગ, શેરી, વિસ્તાર)",fState:"રાજ્ય",fDist:"જિલ્લો",fTaluka:"તાલુકો",fPin:"પિન કોડ",fLand:"નજીકનું સીમાચિહ્ન (વૈકલ્પિક)",eAadhaar:"કૃપા કરીને 12 આંકડાનો આધાર નંબર લખો.",eAddr:"કૃપા કરીને પૂરું સરનામું, જિલ્લો, તાલુકો, ગામ/શહેર અને પિન કોડ લખો.",ePin:"કૃપા કરીને સાચો 6 આંકડાનો પિન કોડ લખો.",fType:"ફૂડ ધંધાનો પ્રકાર",fLic:"કયું લાઇસન્સ",
+lgDocs:"3. દસ્તાવેજ અપલોડ કરો",docHelp:"\"ફોટો પાડો\" દબાવીને ફોનના કેમેરાથી ફોટો લો, અથવા \"અપલોડ\" દબાવીને ફોટો કે PDF પસંદ કરો (5 MB સુધી). ફોટાની સાઇઝ આપોઆપ નાની થશે.",required:"ફરજિયાત",optional:"વૈકલ્પિક",upload:"અપલોડ",change:"વધુ ઉમેરો",camera:"ફોટો પાડો",
 fMsg:"સંદેશ (વૈકલ્પિક)",agree:"હું ખાતરી આપું છું કે આ દસ્તાવેજ મારા છે અને Easy Food License ફક્ત મારી FSSAI અરજી માટે તેનો ઉપયોગ કરી શકે છે.",submit:"અરજી મોકલો",sending:"અપલોડ થઈ રહ્યું છે… આ પેજ ખુલ્લું રાખો",
 eName:"કૃપા કરીને માલિકનું નામ લખો.",eMob:"કૃપા કરીને સાચો 10 આંકડાનો મોબાઇલ નંબર લખો.",eShop:"કૃપા કરીને દુકાન કે ધંધાનું નામ લખો.",eDocs:"કૃપા કરીને અપલોડ કરો: {list}",eAgree:"કૃપા કરીને ખાતરીના બોક્સમાં ટિક કરો.",eBig:"{name} 5 MB કરતાં મોટી છે.",eType:"{name}: ફક્ત JPG, PNG કે PDF ફાઇલ ચાલશે.",eNet:"મોકલી શકાયું નથી. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો. ({msg})",
 okSent:"અરજી મળી ગઈ. તમારો રેફરન્સ નંબર <span class=\"mono\">{ref}</span> છે. તેને નોંધી રાખો. લાઇસન્સ તૈયાર થશે ત્યારે {mob} પર WhatsApp કરીશું.",
@@ -441,8 +463,8 @@ sent:"ચુકવણી માટે આભાર, {name}. {shop} માટે�
 hi:{sub:"FSSAI फूड लाइसेंस मदद",h1:"घर बैठे FSSAI फूड लाइसेंस पाएँ",
 lead:"यहाँ अपने दस्तावेज़ अपलोड करें। हम सरकारी FoSCoS पोर्टल पर आवेदन करके फॉलो-अप करते हैं। लाइसेंस तैयार होने पर आप भुगतान करें और हम WhatsApp पर लाइसेंस भेजते हैं।",
 mTitle:"आवेदन मिल गया",mRefL:"आपका रेफरेंस नंबर",mMsg:"कृपया इसे नोट कर लें। लाइसेंस तैयार होने पर {mob} पर WhatsApp करेंगे।",mOk:"ठीक है",busy1:"कृपया प्रतीक्षा करें, आपका आवेदन प्रोसेस हो रहा है…",busy2:"यह पेज बंद या रिफ्रेश न करें।",busy3:"धीमे इंटरनेट पर दस्तावेज़ अपलोड होने में एक मिनट लग सकता है।",np1:"कोई एडवांस भुगतान नहीं",np2:"आपका FSSAI लाइसेंस जारी होने के बाद ही भुगतान करें।",ctaApply:"आवेदन करें",ctaTrack:"आवेदन की स्थिति",s1:"दस्तावेज़ अपलोड करें",s1d:"फॉर्म भरें और साफ़ फोटो या PDF अपलोड करें।",s2:"हम आवेदन करते हैं",s2d:"दस्तावेज़ जाँचकर FoSCoS पर आवेदन करते हैं।",s3:"भुगतान और लाइसेंस",s3d:"लाइसेंस तैयार होने पर ही भुगतान। WhatsApp पर भेजते हैं।",
-aTitle:"फूड लाइसेंस के लिए आवेदन",aSub:"* वाली जानकारी ज़रूरी है।",lgDetails:"1. आपकी जानकारी",fName:"मालिक का नाम",fMobile:"मोबाइल नंबर (WhatsApp)",fShop:"दुकान / व्यवसाय का नाम",fCity:"शहर / गाँव",fType:"खाद्य व्यवसाय का प्रकार",fLic:"कौन सा लाइसेंस",
-lgDocs:"2. दस्तावेज़ अपलोड करें",docHelp:"\"फोटो खींचें\" दबाकर फ़ोन के कैमरे से फोटो लें, या \"अपलोड\" दबाकर फोटो या PDF चुनें (5 MB तक)। फोटो का साइज़ अपने आप छोटा होगा।",required:"ज़रूरी",optional:"वैकल्पिक",upload:"अपलोड",change:"और जोड़ें",camera:"फोटो खींचें",
+aTitle:"फूड लाइसेंस के लिए आवेदन",aSub:"* वाली जानकारी ज़रूरी है।",lgDetails:"1. आपकी जानकारी",fName:"मालिक का नाम",fMobile:"मोबाइल नंबर (WhatsApp)",fShop:"दुकान / व्यवसाय का नाम",fCity:"गाँव / शहर / क्षेत्र",fEmail:"ईमेल (वैकल्पिक)",fAadhaar:"मालिक का आधार नंबर",fAadhaarH:"FSSAI फॉर्म के लिए ज़रूरी। केवल आपके आवेदन के लिए उपयोग होगा।",lgAddr:"2. दुकान का पता (बिजली बिल / किराया अनुबंध के अनुसार)",fAddr:"दुकान का पता (दुकान नं., बिल्डिंग, गली, क्षेत्र)",fState:"राज्य",fDist:"ज़िला",fTaluka:"तालुका / उप-मंडल",fPin:"पिन कोड",fLand:"नज़दीकी लैंडमार्क (वैकल्पिक)",eAadhaar:"कृपया 12 अंकों का आधार नंबर लिखें।",eAddr:"कृपया पूरा पता, ज़िला, तालुका, गाँव/शहर और पिन कोड भरें।",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें।",fType:"खाद्य व्यवसाय का प्रकार",fLic:"कौन सा लाइसेंस",
+lgDocs:"3. दस्तावेज़ अपलोड करें",docHelp:"\"फोटो खींचें\" दबाकर फ़ोन के कैमरे से फोटो लें, या \"अपलोड\" दबाकर फोटो या PDF चुनें (5 MB तक)। फोटो का साइज़ अपने आप छोटा होगा।",required:"ज़रूरी",optional:"वैकल्पिक",upload:"अपलोड",change:"और जोड़ें",camera:"फोटो खींचें",
 fMsg:"संदेश (वैकल्पिक)",agree:"मैं पुष्टि करता/करती हूँ कि ये दस्तावेज़ मेरे हैं और Easy Food License इनका उपयोग केवल मेरे FSSAI आवेदन के लिए कर सकता है।",submit:"आवेदन भेजें",sending:"अपलोड हो रहा है… यह पेज खुला रखें",
 eName:"कृपया मालिक का नाम लिखें।",eMob:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें।",eShop:"कृपया दुकान या व्यवसाय का नाम लिखें।",eDocs:"कृपया अपलोड करें: {list}",eAgree:"कृपया पुष्टि वाले बॉक्स पर टिक करें।",eBig:"{name} 5 MB से बड़ी है।",eType:"{name}: केवल JPG, PNG या PDF फ़ाइल चलेगी।",eNet:"भेजा नहीं जा सका। इंटरनेट जाँचकर फिर कोशिश करें। ({msg})",
 okSent:"आवेदन मिल गया। आपका रेफरेंस नंबर <span class=\"mono\">{ref}</span> है। इसे नोट कर लें। लाइसेंस तैयार होने पर {mob} पर WhatsApp करेंगे।",
@@ -480,7 +502,23 @@ const store = {
   set(k, v, ses){ try{ (ses?sessionStorage:localStorage).setItem(k, JSON.stringify(v)); }catch(e){} },
   del(k, ses){ try{ (ses?sessionStorage:localStorage).removeItem(k); }catch(e){} }
 };
-let lang = store.get("efl-lang", "en");
+/* English + Hindi side by side ("bi") */
+function biJoin(a, b, sep){
+  if (typeof a === "string" && typeof b === "string"){
+    if (a === b) return a;
+    if (a.includes("<") || b.includes("<")) return a + "<br>" + b;
+    return a + (sep || (a.length <= 24 && b.length <= 24 ? " / " : "\n")) + b;
+  }
+  if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => biJoin(x, b[i], sep));
+  if (a && typeof a === "object" && b && typeof b === "object"){
+    const o = {}; for (const k of Object.keys(a)) o[k] = biJoin(a[k], b[k] ?? a[k], sep); return o;
+  }
+  return a ?? b;
+}
+T.bi = {};
+for (const k of Object.keys(T.en)) T.bi[k] = k === "wa" ? biJoin(T.en.wa, T.hi.wa, "\n\n") : biJoin(T.en[k], T.hi[k] ?? T.en[k]);
+const docName = (code, inline) => lang === "bi" ? DOCS[code].en + (inline ? " / " : "\n") + DOCS[code].hi : DOCS[code][lang];
+let lang = store.get("efl-lang", "bi");
 if (!T[lang]) lang = "en";
 const t = k => T[lang][k] ?? T.en[k];
 const LIVE = !!CONFIG.backendUrl;
@@ -534,10 +572,10 @@ function renderDocs(){
   $("#docList").innerHTML = set.map(([code, req]) => {
     const files = picked[code] || [];
     return `<li class="doc ${files.length?"has":""}" data-code="${code}">
-      <div class="name">${esc(DOCS[code][lang])}<span class="tag ${req?"r":"o"}">${req?t("required"):t("optional")}</span></div>
+      <div class="name">${esc(docName(code))}<span class="tag ${req?"r":"o"}">${req?t("required"):t("optional")}</span></div>
       <div class="btns">
-        <label class="btn line sm up">${esc(t("camera"))}<input type="file" accept="image/*" capture="environment" data-code="${code}" aria-label="${esc(t("camera"))}: ${esc(DOCS[code][lang])}"></label>
-        <label class="btn line sm up">${files.length?t("change"):t("upload")}<input type="file" accept="image/*,application/pdf" multiple data-code="${code}" aria-label="${esc(DOCS[code][lang])}"></label>
+        <label class="btn line sm up">${esc(t("camera"))}<input type="file" accept="image/*" capture="environment" data-code="${code}" aria-label="${esc(t("camera"))}: ${esc(docName(code, true))}"></label>
+        <label class="btn line sm up">${files.length?t("change"):t("upload")}<input type="file" accept="image/*,application/pdf" multiple data-code="${code}" aria-label="${esc(docName(code, true))}"></label>
       </div>
       <div class="chips">${files.map((f,i)=>`<span class="chip"><span>${esc(f.label)} · ${kb(f.size)}</span><button type="button" data-rm="${code}:${i}" aria-label="Remove">×</button></span>`).join("")}</div>
     </li>`;
@@ -550,15 +588,20 @@ function renderPrices(){
   $("#priceList").innerHTML = rows.map(([n,v])=>`<div class="price"><small>${esc(n)}</small><b>${v ? "₹"+v : esc(t("asDecided"))}</b><small>${esc(t("perApp"))}</small></div>`).join("");
 }
 
-function fillSelect(sel, items){ const k = sel.selectedIndex; sel.innerHTML = items.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join(""); sel.selectedIndex = k>0?k:0; }
+function fillSelect(sel, items){ const k = sel.selectedIndex; sel.innerHTML = items.map((x,i)=>`<option value="${i}">${esc(String(x).replace(/\n/g," / "))}</option>`).join(""); sel.selectedIndex = k>0?k:0; }
 
 function applyLang(){
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i]").forEach(el => { const v = t(el.dataset.i); if (typeof v === "string") el.textContent = v; });
+  document.documentElement.lang = lang === "bi" ? "en" : lang;
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const k = el.dataset.i;
+    if (lang === "bi" && typeof T.en[k] === "string" && typeof T.hi[k] === "string" && T.en[k] !== T.hi[k])
+      el.innerHTML = esc(T.en[k]) + ' <span class="bi-hi">' + esc(T.hi[k]) + '</span>';
+    else { const v = t(k); if (typeof v === "string") el.textContent = v; }
+  });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   fillSelect($("#fType"), t("types")); fillSelect($("#fLic"), t("lic"));
   $("#faqList").innerHTML = t("faq").map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-  $("#cAddr").textContent = CONFIG.address[lang] || CONFIG.address.en;
+  $("#cAddr").textContent = lang === "bi" ? CONFIG.address.en + " / " + CONFIG.address.hi : (CONFIG.address[lang] || CONFIG.address.en);
   renderDocs(); renderPrices();
   if (lastTrack) showTrack(lastTrack);
 }
@@ -588,14 +631,20 @@ $("#appForm").addEventListener("submit", async e => {
   if (!name) return fail(t("eName"));
   if (!/^[6-9]\d{9}$/.test(mobile)) return fail(t("eMob"));
   if (!shop) return fail(t("eShop"));
+  const aadhaar = $("#fAadhaar").value.replace(/\D/g,"");
+  if (!/^[2-9]\d{11}$/.test(aadhaar)) return fail(t("eAadhaar"));
+  const addr = { address:$("#fAddr").value.trim(), state:$("#fState").value.trim() || "Gujarat", district:$("#fDist").value.trim(),
+    taluka:$("#fTaluka").value.trim(), city:$("#fCity").value.trim(), pincode:$("#fPin").value.replace(/\D/g,""), landmark:$("#fLand").value.trim() };
+  if (!addr.address || !addr.district || !addr.taluka || !addr.city) return fail(t("eAddr"));
+  if (!/^[1-9]\d{5}$/.test(addr.pincode)) return fail(t("ePin"));
   const set = SETS[licKey()];
-  const missing = set.filter(([c,r]) => r && !(picked[c]||[]).length).map(([c]) => DOCS[c][lang]);
+  const missing = set.filter(([c,r]) => r && !(picked[c]||[]).length).map(([c]) => docName(c, true));
   if (missing.length) return fail(fill(t("eDocs"), {list: missing.join(", ")}));
   if (!$("#fAgree").checked) return fail(t("eAgree"));
 
   const files = [];
   set.forEach(([c]) => (picked[c]||[]).forEach(f => files.push({ code: DOCS[c].file, mime: f.mime, data: f.data })));
-  const payload = { action:"submit", name, mobile, shop, city:$("#fCity").value.trim(),
+  const payload = { action:"submit", name, mobile, shop, ...addr, aadhaar, email:$("#fEmail").value.trim(),
     type: T.en.types[+$("#fType").value], licence: LIC_EN[+$("#fLic").value], message: $("#fMsg").value.trim(), lang, source: SOURCE, files };
 
   btn.disabled = true; btn.textContent = t("sending"); showBusy();
@@ -623,12 +672,13 @@ $("#appForm").addEventListener("submit", async e => {
 let busyTimer = null;
 function showBusy(){
   const other = lang === "hi" ? "en" : "hi";
-  $("#busyMain").textContent = t("busy1") + " " + t("busy2");
+  const main = lang === "bi" ? "en" : lang;
+  $("#busyMain").textContent = T[main].busy1 + " " + T[main].busy2;
   $("#busyAlt").textContent = T[other].busy1 + " " + T[other].busy2;
   $("#busyNote").textContent = "";
   $("#busyModal").hidden = false;
   clearTimeout(busyTimer);
-  busyTimer = setTimeout(() => { $("#busyNote").textContent = t("busy3"); }, 15000);
+  busyTimer = setTimeout(() => { $("#busyNote").textContent = lang === "bi" ? T.en.busy3 + "\n" + T.hi.busy3 : t("busy3"); }, 15000);
 }
 function hideBusy(){ clearTimeout(busyTimer); $("#busyModal").hidden = true; }
 
@@ -660,7 +710,7 @@ function showTrack(r){
   if (s === 4) html += `<div class="msg warn">${fill(t("readyPay"), {fee: esc(r.fee || ""), upi: esc(CONFIG.upiId), phone: esc("+91 "+CONFIG.phone)})}</div>`;
   if (s === 5) html += `<div class="msg ok">${esc(t("sentDone"))}${r.licenceNo ? `<br>${esc(t("licNo"))}: <span class="mono">${esc(r.licenceNo)}</span>` : ""}</div>`;
   if (s < 4) html += `<form class="form" id="addForm" style="margin-top:16px" novalidate><h3>${esc(t("addTitle"))}</h3>
-    <div class="grid2"><div><label for="addDoc">${esc(t("addDoc"))}</label><select id="addDoc">${Object.keys(DOCS).map(c=>`<option value="${c}">${esc(DOCS[c][lang])}</option>`).join("")}</select></div>
+    <div class="grid2"><div><label for="addDoc">${esc(t("addDoc"))}</label><select id="addDoc">${Object.keys(DOCS).map(c=>`<option value="${c}">${esc(docName(c, true))}</option>`).join("")}</select></div>
     <div><label for="addFile">${esc(t("addFile"))}</label><input type="file" id="addFile" accept="image/*,application/pdf" multiple>
     <label class="btn line sm up" style="position:relative;margin-top:6px">${esc(t("camera"))}<input type="file" id="addCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div></div>
     <div><button class="btn sm" type="submit" id="addBtn">${esc(t("addBtn"))}</button></div><p class="msg err" id="addErr" hidden></p><div class="msg ok" id="addOk" hidden></div></form>`;
@@ -698,7 +748,7 @@ $("#trOut").addEventListener("submit", async e => {
 /* ---------- admin ---------- */
 let pin = store.get("efl-pin", "", true), rows = [], filter = -1;
 function waLink(r, kind){
-  const L = T[r.Lang] || T.en;
+  const L = T[r.Lang] || T.bi;
   const fee = r.Fee || defaultFee(r);
   const text = fill(L.wa[kind], { name: r.Name, shop: r.Shop, ref: r.Ref, fee, upi: CONFIG.upiId });
   return `https://wa.me/91${String(r.Mobile).replace(/\D/g,"")}?text=${encodeURIComponent(text)}`;
@@ -720,6 +770,7 @@ function renderAdmin(){
   <article class="app" data-s="${r.statusIndex}" data-ref="${esc(r.Ref)}">
     <div class="top"><b>${esc(r.Shop)} · ${esc(r.Name)}</b><span><span class="mono">${esc(r.Ref)}</span> · ${esc(r.Date)}</span></div>
     <div class="meta">Mobile: ${esc(r.Mobile)} · ${esc(r.City||"-")} · ${esc(r["Business type"])} · <b>${esc(r["Licence type"])}</b> · From: ${esc(r.Source||"-")} · <span class="pill">${esc(r.Status)}</span></div>
+    ${r.Address ? `<div class="meta">Address: ${esc(r.Address)}, ${esc(r.City||"")}, Ta. ${esc(r.Taluka||"")}, Dist. ${esc(r.District||"")}, ${esc(r.State||"")} – ${esc(r.Pincode||"")}</div>` : ""}
     ${r.Message ? `<div>${esc(r.Message)}</div>` : ""}
     <div class="files">${esc(r.Files)}</div>
     <div class="g3">
