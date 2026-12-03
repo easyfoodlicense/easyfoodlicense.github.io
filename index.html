@@ -210,40 +210,20 @@ footer p{max-width:62em;margin-top:6px}
         <form class="form" id="appForm" novalidate>
           <fieldset class="form">
             <legend data-i="lgDetails">1. Your details</legend>
+            <div><label for="fMobile"><span data-i="fMobile">Mobile number (WhatsApp)</span> <span class="req">*</span></label><input id="fMobile" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+            <p class="muted" data-i="onlyPhotos" style="font-size:.9rem">Just send clear photos of your documents. We read the name, address and other details from the photos ourselves.</p>
             <div class="grid2">
-              <div><label for="fName"><span data-i="fName">Owner name</span> <span class="req">*</span></label><input id="fName" autocomplete="name" maxlength="80"></div>
-              <div><label for="fMobile"><span data-i="fMobile">Mobile number (WhatsApp)</span> <span class="req">*</span></label><input id="fMobile" inputmode="numeric" maxlength="10" autocomplete="tel"></div>
+              <div><label for="fName" data-i="fNameOpt">Owner name (optional)</label><input id="fName" autocomplete="name" maxlength="80"></div>
+              <div><label for="fShop" data-i="fShopOpt">Shop name (optional)</label><input id="fShop" maxlength="80"></div>
             </div>
-            <div class="grid2">
-              <div><label for="fShop"><span data-i="fShop">Shop / business name</span> <span class="req">*</span></label><input id="fShop" maxlength="80"></div>
-              <div><label for="fEmail" data-i="fEmail">Email (optional)</label><input id="fEmail" type="email" maxlength="80" autocomplete="email"></div>
-            </div>
-            <div><label for="fAadhaar"><span data-i="fAadhaar">Owner's Aadhaar number</span> <span class="req">*</span></label><input id="fAadhaar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="XXXX XXXX XXXX"><p class="muted" data-i="fAadhaarH" style="font-size:.85rem;margin-top:4px">Needed for the FSSAI form. Used only for your application.</p></div>
             <div class="grid2">
               <div><label for="fType" data-i="fType">Type of food business</label><select id="fType"></select></div>
               <div><label for="fLic" data-i="fLic">Licence needed</label><select id="fLic"></select></div>
             </div>
           </fieldset>
           <hr>
-          <fieldset class="form">
-            <legend data-i="lgAddr">2. Shop address (as on light bill / rent agreement)</legend>
-            <div><label for="fAddr"><span data-i="fAddr">Shop address (shop no., building, street, area)</span> <span class="req">*</span></label><textarea id="fAddr" maxlength="250" style="min-height:60px"></textarea></div>
-            <div class="grid2">
-              <div><label for="fState"><span data-i="fState">State</span> <span class="req">*</span></label><input id="fState" value="Gujarat" maxlength="40"></div>
-              <div><label for="fDist"><span data-i="fDist">District</span> <span class="req">*</span></label><input id="fDist" list="dlDist" maxlength="40"><datalist id="dlDist"><option value="Ahmedabad"><option value="Amreli"><option value="Anand"><option value="Arvalli"><option value="Banaskantha"><option value="Bharuch"><option value="Bhavnagar"><option value="Botad"><option value="Chhota Udaipur"><option value="Dahod"><option value="Dang"><option value="Devbhumi Dwarka"><option value="Gandhinagar"><option value="Gir Somnath"><option value="Jamnagar"><option value="Junagadh"><option value="Kheda"><option value="Kutch"><option value="Mahesana"><option value="Mahisagar"><option value="Morbi"><option value="Narmada"><option value="Navsari"><option value="Panchmahal"><option value="Patan"><option value="Porbandar"><option value="Rajkot"><option value="Sabarkantha"><option value="Surat"><option value="Surendranagar"><option value="Tapi"><option value="Vadodara"><option value="Valsad"></datalist></div>
-            </div>
-            <div class="grid2">
-              <div><label for="fTaluka"><span data-i="fTaluka">Taluka / Sub-division</span> <span class="req">*</span></label><input id="fTaluka" maxlength="40"></div>
-              <div><label for="fCity"><span data-i="fCity">Village / City / Area</span> <span class="req">*</span></label><input id="fCity" maxlength="60"></div>
-            </div>
-            <div class="grid2">
-              <div><label for="fPin"><span data-i="fPin">PIN code</span> <span class="req">*</span></label><input id="fPin" inputmode="numeric" maxlength="6"></div>
-              <div><label for="fLand" data-i="fLand">Nearest landmark (optional)</label><input id="fLand" maxlength="60"></div>
-            </div>
-          </fieldset>
-          <hr>
           <fieldset>
-            <legend data-i="lgDocs">3. Upload documents</legend>
+            <legend data-i="lgDocs">2. Upload photos of documents</legend>
             <p class="muted" data-i="docHelp">Use "Take photo" to click a photo with your phone camera, or "Upload" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.</p>
             <ul class="docs" id="docList"></ul>
           </fieldset>
@@ -374,10 +354,11 @@ const CONFIG = {
 /* ---------- documents (file name part is the same in every language) ---------- */
 const DOCS = {
   photo:      {file:"Photo",              en:"Owner's passport-size photo", gu:"માલિકનો પાસપોર્ટ સાઇઝ ફોટો", hi:"मालिक की पासपोर्ट साइज़ फोटो"},
-  aadhaar:    {file:"Aadhaar Card",       en:"Aadhaar card (both sides)", gu:"આધાર કાર્ડ (બંને બાજુ)", hi:"आधार कार्ड (दोनों तरफ़)"},
+  aadhaarf:   {file:"Aadhaar Front",      en:"Aadhaar card – front side (photo side)", gu:"આધાર કાર્ડ – આગળની બાજુ (ફોટાવાળી)", hi:"आधार कार्ड – आगे की तरफ़ (फोटो वाली)"},
+  aadhaarb:   {file:"Aadhaar Back",       en:"Aadhaar card – back side (address side)", gu:"આધાર કાર્ડ – પાછળની બાજુ (સરનામાવાળી)", hi:"आधार कार्ड – पीछे की तरफ़ (पते वाली)"},
   pan:        {file:"PAN Card",           en:"PAN card", gu:"પાન કાર્ડ", hi:"पैन कार्ड"},
   address:    {file:"Shop Address Proof", en:"Shop address proof (light bill, rent agreement or tax bill)", gu:"દુકાનના સરનામાનો પુરાવો (લાઇટ બિલ, ભાડા કરાર કે વેરા બિલ)", hi:"दुकान के पते का प्रमाण (बिजली बिल, किराया अनुबंध या टैक्स बिल)"},
-  shopphoto:  {file:"Shop Photo",         en:"Photo of the shop with name board", gu:"નામના બોર્ડ સાથે દુકાનનો ફોટો", hi:"नाम के बोर्ड के साथ दुकान की फोटो"},
+  shopphoto:  {file:"Shop Photo",         en:"Photo of the shop with name board clearly visible", gu:"નામના બોર્ડ સાથે દુકાનનો ફોટો", hi:"नाम के बोर्ड के साथ दुकान की फोटो"},
   foodlist:   {file:"Food Items List",    en:"List of food items (photo of a handwritten list is fine)", gu:"ખોરાકની વસ્તુઓની યાદી (હાથે લખેલી યાદીનો ફોટો ચાલશે)", hi:"खाद्य वस्तुओं की सूची (हाथ से लिखी सूची की फोटो चलेगी)"},
   premises:   {file:"Premises Proof",     en:"Rent agreement or ownership proof of premises", gu:"જગ્યાનો ભાડા કરાર કે માલિકીનો પુરાવો", hi:"परिसर का किराया अनुबंध या स्वामित्व प्रमाण"},
   layout:     {file:"Layout Plan",        en:"Layout plan of the processing area", gu:"પ્રોસેસિંગ વિસ્તારનો લેઆઉટ પ્લાન", hi:"प्रोसेसिंग क्षेत्र का लेआउट प्लान"},
@@ -390,9 +371,9 @@ const DOCS = {
 };
 // [code, required]
 const SETS = {
-  basic:   [["photo",1],["aadhaar",1],["pan",1],["address",1],["shopphoto",0],["foodlist",0],["other",0]],
-  state:   [["photo",1],["aadhaar",1],["pan",1],["address",1],["premises",1],["layout",1],["machinery",1],["water",0],["partnership",0],["noc",0],["foodlist",0],["other",0]],
-  central: [["photo",1],["aadhaar",1],["pan",1],["address",1],["premises",1],["layout",1],["machinery",1],["iec",0],["water",0],["partnership",0],["noc",0],["foodlist",0],["other",0]]
+  basic:   [["aadhaarf",1],["aadhaarb",1],["shopphoto",1],["address",1],["photo",1],["pan",0],["foodlist",0],["other",0]],
+  state:   [["aadhaarf",1],["aadhaarb",1],["shopphoto",1],["address",1],["photo",1],["pan",1],["premises",1],["layout",1],["machinery",1],["water",0],["partnership",0],["noc",0],["foodlist",0],["other",0]],
+  central: [["aadhaarf",1],["aadhaarb",1],["shopphoto",1],["address",1],["photo",1],["pan",1],["premises",1],["layout",1],["machinery",1],["iec",0],["water",0],["partnership",0],["noc",0],["foodlist",0],["other",0]]
 };
 const LIC_KEYS = ["basic","state","central","notsure"];
 const LIC_EN = ["Basic Registration","State Licence","Central Licence","Not sure"];
@@ -401,8 +382,8 @@ const T = {
 en:{sub:"FSSAI food licence help",h1:"Get your FSSAI food licence from home",
 lead:"Upload your documents here. We apply on the government FoSCoS portal and follow up. When your licence is ready, you pay us and we send it to you on WhatsApp.",
 mTitle:"Application submitted",mRefL:"Your reference number",mMsg:"Please note it down. We will WhatsApp you on {mob} when your licence is ready.",mOk:"OK",busy1:"Please wait, your application is being processed…",busy2:"Do not close or refresh this page.",busy3:"Uploading documents can take up to a minute on slow internet.",np1:"No advance payment",np2:"Pay only after your FSSAI licence is issued.",ctaApply:"Apply now",ctaTrack:"Track application",s1:"Upload documents",s1d:"Fill the form and upload clear photos or PDFs.",s2:"We apply",s2d:"We check your documents and apply on FoSCoS.",s3:"Pay and receive",s3d:"Pay only when the licence is ready. We WhatsApp it to you.",
-aTitle:"Apply for food licence",aSub:"Fields marked * are required.",lgDetails:"1. Your details",fName:"Owner name",fMobile:"Mobile number (WhatsApp)",fShop:"Shop / business name",fCity:"Village / City / Area",fEmail:"Email (optional)",fAadhaar:"Owner's Aadhaar number",fAadhaarH:"Needed for the FSSAI form. Used only for your application.",lgAddr:"2. Shop address (as on light bill / rent agreement)",fAddr:"Shop address (shop no., building, street, area)",fState:"State",fDist:"District",fTaluka:"Taluka / Sub-division",fPin:"PIN code",fLand:"Nearest landmark (optional)",eAadhaar:"Please enter the 12-digit Aadhaar number.",eAddr:"Please fill the full shop address, district, taluka, village/city and PIN code.",ePin:"Please enter a valid 6-digit PIN code.",fType:"Type of food business",fLic:"Licence needed",
-lgDocs:"3. Upload documents",docHelp:"Use \"Take photo\" to click a photo with your phone camera, or \"Upload\" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.",required:"Required",optional:"Optional",upload:"Upload",change:"Add more",camera:"Take photo",
+aTitle:"Apply for food licence",onlyPhotos:"Just send clear photos of your documents. We read the name, address and other details from the photos ourselves.",fNameOpt:"Owner name (optional)",fShopOpt:"Shop name (optional)",aSub:"Fields marked * are required.",lgDetails:"1. Your details",fName:"Owner name",fMobile:"Mobile number (WhatsApp)",fShop:"Shop / business name",fCity:"Village / City / Area",fEmail:"Email (optional)",fAadhaar:"Owner's Aadhaar number",fAadhaarH:"Needed for the FSSAI form. Used only for your application.",lgAddr:"2. Shop address (as on light bill / rent agreement)",fAddr:"Shop address (shop no., building, street, area)",fState:"State",fDist:"District",fTaluka:"Taluka / Sub-division",fPin:"PIN code",fLand:"Nearest landmark (optional)",eAadhaar:"Please enter the 12-digit Aadhaar number.",eAddr:"Please fill the full shop address, district, taluka, village/city and PIN code.",ePin:"Please enter a valid 6-digit PIN code.",fType:"Type of food business",fLic:"Licence needed",
+lgDocs:"2. Upload photos of documents",docHelp:"Use \"Take photo\" to click a photo with your phone camera, or \"Upload\" to choose a photo or PDF (up to 5 MB). Photos are reduced in size automatically.",required:"Required",optional:"Optional",upload:"Upload",change:"Add more",camera:"Take photo",
 fMsg:"Message (optional)",agree:"I confirm these documents are mine and allow Easy Food License to use them only for my FSSAI application.",submit:"Submit application",sending:"Uploading… please keep this page open",
 eName:"Please write the owner name.",eMob:"Please enter a valid 10-digit mobile number.",eShop:"Please write the shop or business name.",eDocs:"Please upload: {list}",eAgree:"Please tick the confirmation box.",eBig:"{name} is larger than 5 MB.",eType:"{name}: only JPG, PNG or PDF files are allowed.",eNet:"Could not send. Please check your internet and try again. ({msg})",
 okSent:"Application submitted. Your reference number is <span class=\"mono\">{ref}</span>. Please note it down. We will WhatsApp you on {mob} when your licence is ready.",
@@ -432,8 +413,8 @@ sent:"Thank you for the payment, {name}. Here is your FSSAI food licence for {sh
 gu:{sub:"FSSAI ફૂડ લાઇસન્સ મદદ",h1:"ઘરે બેઠા FSSAI ફૂડ લાઇસન્સ મેળવો",
 lead:"અહીં તમારા દસ્તાવેજ અપલોડ કરો. અમે સરકારી FoSCoS પોર્ટલ પર અરજી કરીને ફોલો-અપ કરીએ છીએ. લાઇસન્સ તૈયાર થાય એટલે તમે ચુકવણી કરો અને અમે WhatsApp પર લાઇસન્સ મોકલીએ.",
 mTitle:"અરજી મળી ગઈ",mRefL:"તમારો રેફરન્સ નંબર",mMsg:"કૃપા કરીને નોંધી રાખો. લાઇસન્સ તૈયાર થશે ત્યારે {mob} પર WhatsApp કરીશું.",mOk:"બરાબર",busy1:"કૃપા કરીને રાહ જુઓ, તમારી અરજી પ્રોસેસ થઈ રહી છે…",busy2:"આ પેજ બંધ કે રિફ્રેશ ન કરો.",busy3:"ધીમા ઇન્ટરનેટ પર દસ્તાવેજ અપલોડ થતાં એક મિનિટ લાગી શકે છે.",np1:"કોઈ એડવાન્સ ચુકવણી નહીં",np2:"તમારું FSSAI લાઇસન્સ મળી જાય પછી જ ચુકવણી કરો.",ctaApply:"અરજી કરો",ctaTrack:"અરજીની સ્થિતિ",s1:"દસ્તાવેજ અપલોડ કરો",s1d:"ફોર્મ ભરો અને ચોખ્ખા ફોટા કે PDF અપલોડ કરો.",s2:"અમે અરજી કરીએ",s2d:"દસ્તાવેજ તપાસીને FoSCoS પર અરજી કરીએ છીએ.",s3:"ચુકવણી અને લાઇસન્સ",s3d:"લાઇસન્સ તૈયાર થાય પછી જ ચુકવણી. WhatsApp પર મોકલીએ.",
-aTitle:"ફૂડ લાઇસન્સ માટે અરજી",aSub:"* વાળી વિગત ફરજિયાત છે.",lgDetails:"1. તમારી વિગત",fName:"માલિકનું નામ",fMobile:"મોબાઇલ નંબર (WhatsApp)",fShop:"દુકાન / ધંધાનું નામ",fCity:"ગામ / શહેર / વિસ્તાર",fEmail:"ઈમેલ (વૈકલ્પિક)",fAadhaar:"માલિકનો આધાર નંબર",fAadhaarH:"FSSAI ફોર્મ માટે જરૂરી. ફક્ત તમારી અરજી માટે વપરાશે.",lgAddr:"2. દુકાનનું સરનામું (લાઇટ બિલ / ભાડા કરાર મુજબ)",fAddr:"દુકાનનું સરનામું (દુકાન નં., બિલ્ડિંગ, શેરી, વિસ્તાર)",fState:"રાજ્ય",fDist:"જિલ્લો",fTaluka:"તાલુકો",fPin:"પિન કોડ",fLand:"નજીકનું સીમાચિહ્ન (વૈકલ્પિક)",eAadhaar:"કૃપા કરીને 12 આંકડાનો આધાર નંબર લખો.",eAddr:"કૃપા કરીને પૂરું સરનામું, જિલ્લો, તાલુકો, ગામ/શહેર અને પિન કોડ લખો.",ePin:"કૃપા કરીને સાચો 6 આંકડાનો પિન કોડ લખો.",fType:"ફૂડ ધંધાનો પ્રકાર",fLic:"કયું લાઇસન્સ",
-lgDocs:"3. દસ્તાવેજ અપલોડ કરો",docHelp:"\"ફોટો પાડો\" દબાવીને ફોનના કેમેરાથી ફોટો લો, અથવા \"અપલોડ\" દબાવીને ફોટો કે PDF પસંદ કરો (5 MB સુધી). ફોટાની સાઇઝ આપોઆપ નાની થશે.",required:"ફરજિયાત",optional:"વૈકલ્પિક",upload:"અપલોડ",change:"વધુ ઉમેરો",camera:"ફોટો પાડો",
+aTitle:"ફૂડ લાઇસન્સ માટે અરજી",onlyPhotos:"ફક્ત દસ્તાવેજોના સ્પષ્ટ ફોટા મોકલો. નામ, સરનામું અને બીજી વિગતો અમે ફોટા પરથી જાતે વાંચી લઈશું.",fNameOpt:"માલિકનું નામ (વૈકલ્પિક)",fShopOpt:"દુકાનનું નામ (વૈકલ્પિક)",aSub:"* વાળી વિગત ફરજિયાત છે.",lgDetails:"1. તમારી વિગત",fName:"માલિકનું નામ",fMobile:"મોબાઇલ નંબર (WhatsApp)",fShop:"દુકાન / ધંધાનું નામ",fCity:"ગામ / શહેર / વિસ્તાર",fEmail:"ઈમેલ (વૈકલ્પિક)",fAadhaar:"માલિકનો આધાર નંબર",fAadhaarH:"FSSAI ફોર્મ માટે જરૂરી. ફક્ત તમારી અરજી માટે વપરાશે.",lgAddr:"2. દુકાનનું સરનામું (લાઇટ બિલ / ભાડા કરાર મુજબ)",fAddr:"દુકાનનું સરનામું (દુકાન નં., બિલ્ડિંગ, શેરી, વિસ્તાર)",fState:"રાજ્ય",fDist:"જિલ્લો",fTaluka:"તાલુકો",fPin:"પિન કોડ",fLand:"નજીકનું સીમાચિહ્ન (વૈકલ્પિક)",eAadhaar:"કૃપા કરીને 12 આંકડાનો આધાર નંબર લખો.",eAddr:"કૃપા કરીને પૂરું સરનામું, જિલ્લો, તાલુકો, ગામ/શહેર અને પિન કોડ લખો.",ePin:"કૃપા કરીને સાચો 6 આંકડાનો પિન કોડ લખો.",fType:"ફૂડ ધંધાનો પ્રકાર",fLic:"કયું લાઇસન્સ",
+lgDocs:"2. દસ્તાવેજોના ફોટા અપલોડ કરો",docHelp:"\"ફોટો પાડો\" દબાવીને ફોનના કેમેરાથી ફોટો લો, અથવા \"અપલોડ\" દબાવીને ફોટો કે PDF પસંદ કરો (5 MB સુધી). ફોટાની સાઇઝ આપોઆપ નાની થશે.",required:"ફરજિયાત",optional:"વૈકલ્પિક",upload:"અપલોડ",change:"વધુ ઉમેરો",camera:"ફોટો પાડો",
 fMsg:"સંદેશ (વૈકલ્પિક)",agree:"હું ખાતરી આપું છું કે આ દસ્તાવેજ મારા છે અને Easy Food License ફક્ત મારી FSSAI અરજી માટે તેનો ઉપયોગ કરી શકે છે.",submit:"અરજી મોકલો",sending:"અપલોડ થઈ રહ્યું છે… આ પેજ ખુલ્લું રાખો",
 eName:"કૃપા કરીને માલિકનું નામ લખો.",eMob:"કૃપા કરીને સાચો 10 આંકડાનો મોબાઇલ નંબર લખો.",eShop:"કૃપા કરીને દુકાન કે ધંધાનું નામ લખો.",eDocs:"કૃપા કરીને અપલોડ કરો: {list}",eAgree:"કૃપા કરીને ખાતરીના બોક્સમાં ટિક કરો.",eBig:"{name} 5 MB કરતાં મોટી છે.",eType:"{name}: ફક્ત JPG, PNG કે PDF ફાઇલ ચાલશે.",eNet:"મોકલી શકાયું નથી. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો. ({msg})",
 okSent:"અરજી મળી ગઈ. તમારો રેફરન્સ નંબર <span class=\"mono\">{ref}</span> છે. તેને નોંધી રાખો. લાઇસન્સ તૈયાર થશે ત્યારે {mob} પર WhatsApp કરીશું.",
@@ -463,8 +444,8 @@ sent:"ચુકવણી માટે આભાર, {name}. {shop} માટે�
 hi:{sub:"FSSAI फूड लाइसेंस मदद",h1:"घर बैठे FSSAI फूड लाइसेंस पाएँ",
 lead:"यहाँ अपने दस्तावेज़ अपलोड करें। हम सरकारी FoSCoS पोर्टल पर आवेदन करके फॉलो-अप करते हैं। लाइसेंस तैयार होने पर आप भुगतान करें और हम WhatsApp पर लाइसेंस भेजते हैं।",
 mTitle:"आवेदन मिल गया",mRefL:"आपका रेफरेंस नंबर",mMsg:"कृपया इसे नोट कर लें। लाइसेंस तैयार होने पर {mob} पर WhatsApp करेंगे।",mOk:"ठीक है",busy1:"कृपया प्रतीक्षा करें, आपका आवेदन प्रोसेस हो रहा है…",busy2:"यह पेज बंद या रिफ्रेश न करें।",busy3:"धीमे इंटरनेट पर दस्तावेज़ अपलोड होने में एक मिनट लग सकता है।",np1:"कोई एडवांस भुगतान नहीं",np2:"आपका FSSAI लाइसेंस जारी होने के बाद ही भुगतान करें।",ctaApply:"आवेदन करें",ctaTrack:"आवेदन की स्थिति",s1:"दस्तावेज़ अपलोड करें",s1d:"फॉर्म भरें और साफ़ फोटो या PDF अपलोड करें।",s2:"हम आवेदन करते हैं",s2d:"दस्तावेज़ जाँचकर FoSCoS पर आवेदन करते हैं।",s3:"भुगतान और लाइसेंस",s3d:"लाइसेंस तैयार होने पर ही भुगतान। WhatsApp पर भेजते हैं।",
-aTitle:"फूड लाइसेंस के लिए आवेदन",aSub:"* वाली जानकारी ज़रूरी है।",lgDetails:"1. आपकी जानकारी",fName:"मालिक का नाम",fMobile:"मोबाइल नंबर (WhatsApp)",fShop:"दुकान / व्यवसाय का नाम",fCity:"गाँव / शहर / क्षेत्र",fEmail:"ईमेल (वैकल्पिक)",fAadhaar:"मालिक का आधार नंबर",fAadhaarH:"FSSAI फॉर्म के लिए ज़रूरी। केवल आपके आवेदन के लिए उपयोग होगा।",lgAddr:"2. दुकान का पता (बिजली बिल / किराया अनुबंध के अनुसार)",fAddr:"दुकान का पता (दुकान नं., बिल्डिंग, गली, क्षेत्र)",fState:"राज्य",fDist:"ज़िला",fTaluka:"तालुका / उप-मंडल",fPin:"पिन कोड",fLand:"नज़दीकी लैंडमार्क (वैकल्पिक)",eAadhaar:"कृपया 12 अंकों का आधार नंबर लिखें।",eAddr:"कृपया पूरा पता, ज़िला, तालुका, गाँव/शहर और पिन कोड भरें।",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें।",fType:"खाद्य व्यवसाय का प्रकार",fLic:"कौन सा लाइसेंस",
-lgDocs:"3. दस्तावेज़ अपलोड करें",docHelp:"\"फोटो खींचें\" दबाकर फ़ोन के कैमरे से फोटो लें, या \"अपलोड\" दबाकर फोटो या PDF चुनें (5 MB तक)। फोटो का साइज़ अपने आप छोटा होगा।",required:"ज़रूरी",optional:"वैकल्पिक",upload:"अपलोड",change:"और जोड़ें",camera:"फोटो खींचें",
+aTitle:"फूड लाइसेंस के लिए आवेदन",onlyPhotos:"बस अपने दस्तावेज़ों की साफ़ फोटो भेजें। नाम, पता और बाकी जानकारी हम फोटो से खुद पढ़ लेंगे।",fNameOpt:"मालिक का नाम (वैकल्पिक)",fShopOpt:"दुकान का नाम (वैकल्पिक)",aSub:"* वाली जानकारी ज़रूरी है।",lgDetails:"1. आपकी जानकारी",fName:"मालिक का नाम",fMobile:"मोबाइल नंबर (WhatsApp)",fShop:"दुकान / व्यवसाय का नाम",fCity:"गाँव / शहर / क्षेत्र",fEmail:"ईमेल (वैकल्पिक)",fAadhaar:"मालिक का आधार नंबर",fAadhaarH:"FSSAI फॉर्म के लिए ज़रूरी। केवल आपके आवेदन के लिए उपयोग होगा।",lgAddr:"2. दुकान का पता (बिजली बिल / किराया अनुबंध के अनुसार)",fAddr:"दुकान का पता (दुकान नं., बिल्डिंग, गली, क्षेत्र)",fState:"राज्य",fDist:"ज़िला",fTaluka:"तालुका / उप-मंडल",fPin:"पिन कोड",fLand:"नज़दीकी लैंडमार्क (वैकल्पिक)",eAadhaar:"कृपया 12 अंकों का आधार नंबर लिखें।",eAddr:"कृपया पूरा पता, ज़िला, तालुका, गाँव/शहर और पिन कोड भरें।",ePin:"कृपया सही 6 अंकों का पिन कोड लिखें।",fType:"खाद्य व्यवसाय का प्रकार",fLic:"कौन सा लाइसेंस",
+lgDocs:"2. दस्तावेज़ों की फोटो अपलोड करें",docHelp:"\"फोटो खींचें\" दबाकर फ़ोन के कैमरे से फोटो लें, या \"अपलोड\" दबाकर फोटो या PDF चुनें (5 MB तक)। फोटो का साइज़ अपने आप छोटा होगा।",required:"ज़रूरी",optional:"वैकल्पिक",upload:"अपलोड",change:"और जोड़ें",camera:"फोटो खींचें",
 fMsg:"संदेश (वैकल्पिक)",agree:"मैं पुष्टि करता/करती हूँ कि ये दस्तावेज़ मेरे हैं और Easy Food License इनका उपयोग केवल मेरे FSSAI आवेदन के लिए कर सकता है।",submit:"आवेदन भेजें",sending:"अपलोड हो रहा है… यह पेज खुला रखें",
 eName:"कृपया मालिक का नाम लिखें।",eMob:"कृपया सही 10 अंकों का मोबाइल नंबर लिखें।",eShop:"कृपया दुकान या व्यवसाय का नाम लिखें।",eDocs:"कृपया अपलोड करें: {list}",eAgree:"कृपया पुष्टि वाले बॉक्स पर टिक करें।",eBig:"{name} 5 MB से बड़ी है।",eType:"{name}: केवल JPG, PNG या PDF फ़ाइल चलेगी।",eNet:"भेजा नहीं जा सका। इंटरनेट जाँचकर फिर कोशिश करें। ({msg})",
 okSent:"आवेदन मिल गया। आपका रेफरेंस नंबर <span class=\"mono\">{ref}</span> है। इसे नोट कर लें। लाइसेंस तैयार होने पर {mob} पर WhatsApp करेंगे।",
@@ -628,15 +609,7 @@ $("#appForm").addEventListener("submit", async e => {
   err.hidden = true; ok.hidden = true;
   const name = $("#fName").value.trim(), mobile = $("#fMobile").value.replace(/\D/g,""), shop = $("#fShop").value.trim();
   const fail = m => { err.textContent = m; err.hidden = false; };
-  if (!name) return fail(t("eName"));
   if (!/^[6-9]\d{9}$/.test(mobile)) return fail(t("eMob"));
-  if (!shop) return fail(t("eShop"));
-  const aadhaar = $("#fAadhaar").value.replace(/\D/g,"");
-  if (!/^[2-9]\d{11}$/.test(aadhaar)) return fail(t("eAadhaar"));
-  const addr = { address:$("#fAddr").value.trim(), state:$("#fState").value.trim() || "Gujarat", district:$("#fDist").value.trim(),
-    taluka:$("#fTaluka").value.trim(), city:$("#fCity").value.trim(), pincode:$("#fPin").value.replace(/\D/g,""), landmark:$("#fLand").value.trim() };
-  if (!addr.address || !addr.district || !addr.taluka || !addr.city) return fail(t("eAddr"));
-  if (!/^[1-9]\d{5}$/.test(addr.pincode)) return fail(t("ePin"));
   const set = SETS[licKey()];
   const missing = set.filter(([c,r]) => r && !(picked[c]||[]).length).map(([c]) => docName(c, true));
   if (missing.length) return fail(fill(t("eDocs"), {list: missing.join(", ")}));
@@ -644,7 +617,7 @@ $("#appForm").addEventListener("submit", async e => {
 
   const files = [];
   set.forEach(([c]) => (picked[c]||[]).forEach(f => files.push({ code: DOCS[c].file, mime: f.mime, data: f.data })));
-  const payload = { action:"submit", name, mobile, shop, ...addr, aadhaar, email:$("#fEmail").value.trim(),
+  const payload = { action:"submit", name, mobile, shop,
     type: T.en.types[+$("#fType").value], licence: LIC_EN[+$("#fLic").value], message: $("#fMsg").value.trim(), lang, source: SOURCE, files };
 
   btn.disabled = true; btn.textContent = t("sending"); showBusy();
@@ -654,7 +627,7 @@ $("#appForm").addEventListener("submit", async e => {
     else {
       const all = store.get("efl-demo", []);
       ref = "EFL-" + String(new Date().getFullYear()).slice(2) + "-" + String(all.length + 1).padStart(4,"0");
-      all.unshift({ Ref:ref, Date:today(), Name:name, Mobile:mobile, Shop:shop, City:payload.city, "Business type":payload.type,
+      all.unshift({ Ref:ref, Date:today(), Name:name, Mobile:mobile, Shop:shop, City:"", "Business type":payload.type,
         "Licence type":payload.licence, Message:payload.message, Status:STATUS_EN[0], statusIndex:0, Fee:"", "Licence no":"",
         "Folder link":"", Source: SOURCE, Files: files.map(f => `${shop}_${mobile}_${f.code}`).join(", "), Lang:lang });
       store.set("efl-demo", all); text = t("okDemo");
